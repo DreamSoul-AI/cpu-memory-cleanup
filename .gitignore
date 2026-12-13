@@ -15,3 +15,11 @@ target/
 /USER.md
 /.shared/
 /.tmp/
+
+# Workspace local configuration and system metadata.
+USER.md
+.tmp/
+.shared
+.DS_Store
+Thumbs.db
+desktop.ini
