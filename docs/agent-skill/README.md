@@ -4,7 +4,7 @@ The [product repository](https://github.com/DreamSoul-AI/cpu-memory-cleanup) mai
 
 ## Install and read real memory
 
-Download `cpu-memory-cleanup-skill.zip` from the [product releases](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases) ([0.5.1](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/v0.5.1)). This Skill release bundles official runtime v0.5.1. The Skill bundle uses the product version 0.5.1; no separate Skill version is maintained. Extract the complete `cpu-memory-cleanup` folder into the project's `.agents/skills/` or a user Skill directory supported by the host. Alternatively, attach the full folder and point the agent to `SKILL.md`. Keep the relative layout.
+Download `cpu-memory-cleanup-skill.zip` from the [product releases](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases) ([0.5.2](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/v0.5.2)). This Skill release bundles official runtime v0.5.2. The Skill bundle uses the product version 0.5.2; no separate Skill version is maintained. Extract the complete `cpu-memory-cleanup` folder into the project's `.agents/skills/` or a user Skill directory supported by the host. Alternatively, attach the full folder and point the agent to `SKILL.md`. Keep the relative layout.
 
 The package contains instructions, UI metadata, runtime guidance, initialization scripts, LICENSE and SHA256SUMS.txt. A full Windows bundle also includes the official runtime ZIP and its release metadata. The initializer verifies the executable distribution against the GitHub asset SHA256 before installation.
 
