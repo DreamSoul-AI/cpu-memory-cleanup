@@ -146,4 +146,4 @@ APP-01/02、AGENT-01/02及CP-01/02/03/05已有完成证据，具体结果沿历�
 
 完整 Skill、安装依赖、双语操作说明和程序附件由产品仓维护，Knowledge 最终只保留简介、安装和发布链接。本地独立包、全新目录安装和真实只读验证归入[本轮验收](<运行记录 Run Record/2026-12-15 Skill独立安装验收.md>)。
 
-已完成：[产品 PR #47](https://github.com/DreamSoul-AI/cpu-memory-cleanup/pull/47) 合入正式 main，[Skill 0.1.0](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/skill-v0.1.0) 发布并从公开附件全新安装、真实只读通过。[Knowledge PR #373](https://github.com/DreamSoul-AI/knowledge/pull/373) 已合入正式 main，仅保留产品安装和发布入口。既有用户安装保留；程序 latest 仍为 v0.5.1，Skill 与 CLI 分别更新。本轮未执行真实清理。
+已完成：[产品 PR #47](https://github.com/DreamSoul-AI/cpu-memory-cleanup/pull/47) 合入正式 main，[0.5.1 完整 Skill 安装包](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/v0.5.1) 发布并从公开附件全新安装、真实只读通过。[Knowledge PR #373](https://github.com/DreamSoul-AI/knowledge/pull/373) 已合入正式 main，仅保留产品安装和发布入口。既有用户安装保留；程序与 Skill 统一沿用 v0.5.1，不单设 Skill 版本号。本轮未执行真实清理。
