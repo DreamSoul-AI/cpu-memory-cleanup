@@ -3,13 +3,14 @@
 param(
     [Parameter(Mandatory=$true)][string]$ArchivePath,
     [Parameter(Mandatory=$true)][string]$ReleaseMetadataPath,
-    [Parameter(Mandatory=$true)][string]$OutputDirectory
+    [Parameter(Mandatory=$true)][string]$OutputDirectory,
+    [string]$InitializerPath
 )
 $ErrorActionPreference = 'Stop'
 if (Test-Path -LiteralPath $OutputDirectory) { throw 'Choose a new test output directory.' }
 $taskOut = [IO.Path]::GetFullPath($OutputDirectory)
 New-Item -ItemType Directory -Path $taskOut | Out-Null
-$taskScript = Join-Path $PSScriptRoot 'install-runtime.ps1'
+$taskScript = if ($InitializerPath) { (Resolve-Path -LiteralPath $InitializerPath).Path } else { Join-Path $PSScriptRoot 'install-runtime.ps1' }
 $taskShell = Join-Path $PSHOME 'pwsh.exe'
 $taskArchive = (Resolve-Path -LiteralPath $ArchivePath).Path
 $taskMetadataFile = (Resolve-Path -LiteralPath $ReleaseMetadataPath).Path
