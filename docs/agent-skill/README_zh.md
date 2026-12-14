@@ -4,7 +4,7 @@
 
 ## 安装与首次读取
 
-从[产品发布页](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases)下载 `cpu-memory-cleanup-skill.zip`。本次完整包见 [Skill v0.1.0](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/skill-v0.1.0)，随包程序为官方 v0.5.1。Skill 版本和程序版本独立，程序 latest 入口保持不变。完整解压得到 `cpu-memory-cleanup` 文件夹，放入项目的 `.agents/skills/`，或宿主支持的用户级技能目录。也可把完整文件夹关联到会话并直接读取其中的 `SKILL.md`。保留包内相对目录。
+从[产品发布页](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases)下载 `cpu-memory-cleanup-skill.zip`。本次完整包见 [0.5.1](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/v0.5.1)，随包程序为官方 v0.5.1。Skill 与程序统一使用产品版本，不另设 Skill 版本号。完整解压得到 `cpu-memory-cleanup` 文件夹，放入项目的 `.agents/skills/`，或宿主支持的用户级技能目录。也可把完整文件夹关联到会话并直接读取其中的 `SKILL.md`。保留包内相对目录。
 
 包内有 Skill、操作说明、元数据、产品初始化脚本、许可证和 `SHA256SUMS.txt`。带 runtime 的完整包还附官方 Windows ZIP 和该版 Release 元数据。安装包完整性摘要用于检查文件搬运，正式程序另由初始化脚本按 GitHub 附件 SHA256 验证。
 
