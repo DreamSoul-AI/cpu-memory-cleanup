@@ -153,7 +153,9 @@ Rust `Memory` 的提交量/上限改为 `Option<u64>`，新增可用量口径和
 
 ## Agent Skill 接入
 
-[Knowledge Skill](https://github.com/DreamSoul-AI/knowledge/tree/main/skills/cpu-memory-cleanup) 维护指令、元数据、安装说明和技能 ZIP，所有可执行代码由本仓库维护。初始化依赖见 [scripts/agent-skill](scripts/agent-skill/)，Windows ZIP 同时提供 install-runtime.ps1 和 release.ps1。普通使用不需要源码仓库、Git、Rust、Node 或 Python。
+完整 [CPU 内存清理 Skill](SKILL.md)、指令、[中文安装指南](docs/agent-skill/README_zh.md)、[English guide](docs/agent-skill/README.md)、初始化脚本及程序由本仓维护。Knowledge 提供发现与安装入口。独立 Skill 安装包见 [Skill 发布页](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/skill-v0.1.0)。Skill 与程序分别版本化，程序更新入口保持不变。
+
+使用 `scripts/agent-skill/package-skill.ps1 -OutputDirectory 新输出目录` 构建完整 Skill ZIP。加 `-ArchivePath 官方WindowsZIP -ReleaseMetadataPath 同版ReleaseJSON` 可生成含程序附件的离线包，打包时校验官方 SHA256。独立包从自身的 `scripts/agent-skill` 初始化，旧用户 setup 路径继续可用。
 
 未指定已安装版本目录或可信 EXE 时，初始化默认解析官方 latest 稳定 Release，校验附件 SHA256 后安装或复用 CLI。可以用 -Version 指定正式版本。初始化只读取静态工具目录，同一任务沿用已核对的 EXE。
 
