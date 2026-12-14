@@ -6,11 +6,11 @@ Windows 本地内存整理工具，提供 Rust Package、CLI/Agent 工具和 loc
 
 ## 当前状态
 
-当前源码版本 **v0.5.1**。Windows x64 提供真实读取与工作集整理，保留网页、独立应用窗口和 CMD 脚本三个入口，共用 Rust Package。CLI/Agent 普通调用默认不保存运行记录，显式指定目录才保存。已发布 [v0.5.1](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/v0.5.1)，安装包和源码可从该页下载；发布与正式安装验证见 [0.5.1 发布验收](<docs/运行记录 Run Record/2026-11-06 0.5.1发布验收.md>)。
+当前源码版本 **v0.5.2**。Windows x64 提供真实读取与工作集整理，保留网页、独立应用窗口和 CMD 脚本三个入口，共用 Rust Package。CLI/Agent 普通调用默认不保存运行记录，显式指定目录才保存。下载 [v0.5.2](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/v0.5.2)，安装包和源码可从该页下载；上一版的发布验收见 [0.5.1 发布验收](<docs/运行记录 Run Record/2026-11-06 0.5.1发布验收.md>)。
 
 Windows安装包创建开始菜单入口；便携ZIP完整解压后，双击 `scripts/memory-cleanup.cmd` 打开网页版，或双击 `target/release/memory-cleanup-window.exe` 打开应用窗口。运行不需要Rust、Node或Python；独立窗口需要Microsoft WebView2 Runtime，包内附加载器但不捆绑完整Runtime。安装包未签名。
 
-Linux x86_64 和 macOS arm64 继续使用 [0.5.0 的只读试用包](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/v0.5.0)；本次 0.5.1 仅更新 Windows 分发。这些包能显示真实容量与进程，不提供主动整理。Linux仅Ubuntu WSL、Mac仅托管15.8.2 arm64验证；普通桌面、旧libc、Finder/Gatekeeper、Intel Mac等未验证，Mac未签名或公证。
+Linux x86_64 和 macOS arm64 继续使用 [0.5.0 的只读试用包](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/v0.5.0)；本次 0.5.2 仅更新 Windows 分发。这些包能显示真实容量与进程，不提供主动整理。Linux仅Ubuntu WSL、Mac仅托管15.8.2 arm64验证；普通桌面、旧libc、Finder/Gatekeeper、Intel Mac等未验证，Mac未签名或公证。
 
 ## 日常使用
 
@@ -153,7 +153,7 @@ Rust `Memory` 的提交量/上限改为 `Option<u64>`，新增可用量口径和
 
 ## Agent Skill 接入
 
-完整 [CPU 内存清理 Skill](SKILL.md)、指令、[中文安装指南](docs/agent-skill/README_zh.md)、[English guide](docs/agent-skill/README.md)、初始化脚本及程序由本仓维护。Knowledge 提供发现与安装入口。独立 Skill 安装包见 [Skill 发布页](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/v0.5.1)。Skill 安装包与产品统一使用 0.5.1 版本。
+完整 [CPU 内存清理 Skill](SKILL.md)、指令、[中文安装指南](docs/agent-skill/README_zh.md)、[English guide](docs/agent-skill/README.md)、初始化脚本及程序由本仓维护。Knowledge 提供发现与安装入口。独立 Skill 安装包见 [Skill 发布页](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/v0.5.2)。Skill 安装包与产品统一使用 0.5.2 版本。
 
 使用 `scripts/agent-skill/package-skill.ps1 -OutputDirectory 新输出目录` 构建完整 Skill ZIP。加 `-ArchivePath 官方WindowsZIP -ReleaseMetadataPath 同版ReleaseJSON` 可生成含程序附件的离线包，打包时校验官方 SHA256。独立包从自身的 `scripts/agent-skill` 初始化，旧用户 setup 路径继续可用。
 
