@@ -476,4 +476,4 @@ FILE-06 复核发现压缩遇 EXE 临时占用时可能留下缺项 ZIP，脚本
 
 完整 Skill、安装依赖、双语操作说明和程序附件由产品仓维护，Knowledge 最终只保留简介、安装和发布链接。本地独立包、全新目录安装和真实只读验证归入[本轮验收](<运行记录 Run Record/2026-12-15 Skill独立安装验收.md>)。
 
-后续按授权审阅并发布产品 Skill 安装包，确认公开安装链接可用后，再将 Knowledge 的完整指令和 ZIP 改为发现入口。当前保留旧安装入口与既有用户副本，产品发布与 Knowledge 切换分别回读核对。新版 Skill 与 CLI 的更新按各自实际版本验证。
+已完成：[产品 PR #47](https://github.com/DreamSoul-AI/cpu-memory-cleanup/pull/47) 合入正式 main，[Skill 0.1.0](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/skill-v0.1.0) 发布并从公开附件全新安装、真实只读通过。[Knowledge PR #373](https://github.com/DreamSoul-AI/knowledge/pull/373) 已合入正式 main，仅保留产品安装和发布入口。既有用户安装保留；程序 latest 仍为 v0.5.1，Skill 与 CLI 分别更新。本轮未执行真实清理。
