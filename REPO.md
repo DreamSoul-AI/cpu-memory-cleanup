@@ -51,3 +51,10 @@ CPU 内存读取、整理及 CLI、桌面与网页入口。按 README 的平台�
 - 2026年12月3日适用增量：[Workspace 34604a9](https://github.com/DreamSoul-AI/workspace/tree/34604a98e4a17a4781ed70f4d051176bdc9efb0f)。采用目标模式、Python 环境核对、项目／仓库／个人词库查找与纠正写回规则，以及现有空白个人模板或示例的对话输入语言字段。共用文档与调研规范沿 Workspace 正式入口读取，保留项目专有约定及原整版采用基线。
 
 - 2026年12月9日适用增量：采用 [Workspace 主动文档整理规则](https://github.com/DreamSoul-AI/workspace/blob/a4d06de9580ee3a7378373855d63b886ab8f6ffb/templates/software-engineering/AGENTS.template.md)。按独立主题、文档职责和当前／历史状态整理，保留项目专有约定及原整版采用基线。
+
+
+## 文档职责与布局
+
+单篇调研、代码架构设计、代码结构设计、开发计划和缺陷记录保留在 `docs/` 根，由 [研发文档导航](docs/README.md) 分别定位；原 `docs/计划 Plans/README.md` 与 `docs/设计 Design/README.md` 的纯导航内容已并入该入口，旧入口可从本次变更前的 Git 历史恢复。通用调研专题沿用已有 `通用调研 General Research/`（存在时），General Research 是本仓既有英文别名。开发记录、运行记录与工具说明沿各自现有目录维护；本仓尚无独立研究课题，不为凑齐研究文档创建空壳。
+
+- 2026年12月17日适用增量：[Workspace 0f8d1f9](https://github.com/DreamSoul-AI/workspace/blob/0f8d1f9f5664ea817099ba5e52cd1e671f61475d/templates/software-engineering/AGENTS.template.md)。采用按实际材料和文档职责组织的规则，取消强制 Search 总目录；仅调整本轮规则与必要导航，保留项目业务、历史正文、附件、原整版采用基线及其他专有约定。
