@@ -58,3 +58,8 @@ CPU 内存读取、整理及 CLI、桌面与网页入口。按 README 的平台�
 单篇调研、代码架构设计、代码结构设计、开发计划和缺陷记录保留在 `docs/` 根，由 [研发文档导航](docs/README.md) 分别定位；原 `docs/计划 Plans/README.md` 与 `docs/设计 Design/README.md` 的纯导航内容已并入该入口，旧入口可从本次变更前的 Git 历史恢复。通用调研专题沿用已有 `通用调研 General Research/`（存在时），General Research 是本仓既有英文别名。开发记录、运行记录与工具说明沿各自现有目录维护；本仓尚无独立研究课题，不为凑齐研究文档创建空壳。
 
 - 2026年12月17日适用增量：[Workspace 0f8d1f9](https://github.com/DreamSoul-AI/workspace/blob/0f8d1f9f5664ea817099ba5e52cd1e671f61475d/templates/software-engineering/AGENTS.template.md)。采用按实际材料和文档职责组织的规则，取消强制 Search 总目录；仅调整本轮规则与必要导航，保留项目业务、历史正文、附件、原整版采用基线及其他专有约定。
+
+
+## 当前 docs 文档布局
+
+当前生效的设计、计划、使用指南及各课题调研平铺在 `docs/` 根目录，由 [文档导航](docs/README.md) 提供入口。按日流水归入 `docs/记录 Records/` 下的开发、运行和研究记录目录。新增正文按主题分篇，不再建立计划、设计、开发或调研分类壳子。此约定承接 [Workspace 方案 A](https://github.com/DreamSoul-AI/workspace/blob/3031d8b68fbd3e173282ecd8120d8f0be782a486/templates/software-engineering/AGENTS.template.md)，文档角色和既有历史事实按原文保留。
