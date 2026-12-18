@@ -6,7 +6,7 @@ Windows 本地内存整理工具，提供 Rust Package、CLI/Agent 工具和 loc
 
 ## 当前状态
 
-当前源码版本 **v0.5.2**。Windows x64 提供真实读取与工作集整理，保留网页、独立应用窗口和 CMD 脚本三个入口，共用 Rust Package。CLI/Agent 普通调用默认不保存运行记录，显式指定目录才保存。下载 [v0.5.2](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/v0.5.2)，安装包和源码可从该页下载；上一版的发布验收见 [0.5.1 发布验收](<docs/运行记录 Run Record/2026-11-06 0.5.1发布验收.md>)。
+当前源码版本 **v0.5.2**。Windows x64 提供真实读取与工作集整理，保留网页、独立应用窗口和 CMD 脚本三个入口，共用 Rust Package。CLI/Agent 普通调用默认不保存运行记录，显式指定目录才保存。下载 [v0.5.2](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases/tag/v0.5.2)，安装包和源码可从该页下载；上一版的发布验收见 [0.5.1 发布验收](<docs/记录 Records/运行记录 Run Record/2026-11-06 0.5.1发布验收.md>)。
 
 Windows安装包创建开始菜单入口；便携ZIP完整解压后，双击 `scripts/memory-cleanup.cmd` 打开网页版，或双击 `target/release/memory-cleanup-window.exe` 打开应用窗口。运行不需要Rust、Node或Python；独立窗口需要Microsoft WebView2 Runtime，包内附加载器但不捆绑完整Runtime。安装包未签名。
 
@@ -44,9 +44,9 @@ Linux x86_64 和 macOS arm64 继续使用 [0.5.0 的只读试用包](https://git
 
 0.5.0增加Windows当前用户安装器和Linux/macOS只读适配。Windows安装器创建开始菜单入口，卸载保留用户数据。未提供窗口构建时打开浏览器；显式带匹配窗口构建时提供独立WebView2窗口及浏览器备用入口。`scripts/build-installer.ps1 -Compiler 编译器路径`从两份release EXE构建安装候选，需要另行准备NSIS，不自动安装编译器。
 
-Linux候选已实现真实容量和目标读取，维护按钮禁用，不提供主动整理。Ubuntu WSL已完成原生测试及内置浏览器真实只读、服务停止和解压包验收，不能代表独立Linux桌面已支持。macOS arm64只读候选已在托管Mac验证实际容量、原生进程身份、解压包、HTTP、真实页面渲染与停止；不提供主动整理，也未验证普通用户下载、Gatekeeper或原生Mac小窗口。v0.4.0的支持范围仍是Windows x64，不能用新版候选证据回签旧包。开发与验收进度见开发计划及[本轮完成核验](<docs/运行记录 Run Record/2026-11-05 本轮目标完成核验.md>)，其中列出逐项证据和未验证范围。
+Linux候选已实现真实容量和目标读取，维护按钮禁用，不提供主动整理。Ubuntu WSL已完成原生测试及内置浏览器真实只读、服务停止和解压包验收，不能代表独立Linux桌面已支持。macOS arm64只读候选已在托管Mac验证实际容量、原生进程身份、解压包、HTTP、真实页面渲染与停止；不提供主动整理，也未验证普通用户下载、Gatekeeper或原生Mac小窗口。v0.4.0的支持范围仍是Windows x64，不能用新版候选证据回签旧包。开发与验收进度见开发计划及[本轮完成核验](<docs/记录 Records/运行记录 Run Record/2026-11-05 本轮目标完成核验.md>)，其中列出逐项证据和未验证范围。
 
-安装版从开始菜单“CPU Memory Cleanup”启动，程序位于当前用户LocalAppData的Programs目录，运行记录独立存放在LocalAppData的DreamSoul目录；卸载保留记录。安装器尚未签名，具体可下载产物以Release列表为准。 当前窗口候选已通过安装快捷入口、重复打开、自有进程整理、结果回看、动效收尾及停止重开旅程；后台调试验收未覆盖前台聚焦。整理期间显示真实处理目标数，计数不代表释放比例；首次原生等待仍取决于实际负载。见[窗口验收](<docs/运行记录 Run Record/2026-11-05 窗口完整旅程与整理进度.md>)。Linux原生开发环境可用 `sh scripts/package-linux.sh 新输出目录` 构建只读便携候选，解压后运行 `sh ./run.sh` 并在浏览器打开打印的本地地址；不自动安装依赖，不执行整理。
+安装版从开始菜单“CPU Memory Cleanup”启动，程序位于当前用户LocalAppData的Programs目录，运行记录独立存放在LocalAppData的DreamSoul目录；卸载保留记录。安装器尚未签名，具体可下载产物以Release列表为准。 当前窗口候选已通过安装快捷入口、重复打开、自有进程整理、结果回看、动效收尾及停止重开旅程；后台调试验收未覆盖前台聚焦。整理期间显示真实处理目标数，计数不代表释放比例；首次原生等待仍取决于实际负载。见[窗口验收](<docs/记录 Records/运行记录 Run Record/2026-11-05 窗口完整旅程与整理进度.md>)。Linux原生开发环境可用 `sh scripts/package-linux.sh 新输出目录` 构建只读便携候选，解压后运行 `sh ./run.sh` 并在浏览器打开打印的本地地址；不自动安装依赖，不执行整理。
 
 ## 开发构建与检查
 
@@ -64,7 +64,7 @@ cargo build --release --locked
 
 ci.ps1 使用独立 target，在 .test-results/local-ci/日期时间/ 保存阶段日志、summary.json、工具目录及 EXE SHA256。失败阻断后续阶段，不自动部署、启动清理或安装依赖。离线包验证需要已准备好的缓存。统一脚本本轮使用 PowerShell 7 验证，需要允许本地脚本执行的环境，不要求改变系统执行策略。
 
-已发布入口适配验证：默认 25 项 Rust、开发配置 33 项 Rust、31 项网页 JS 全部通过，release 与源码包构建验证通过。原仓库运行曾遇 Cargo 文件访问拒绝，成功结果来自逐字节核对的一致副本，详见[入口适配验收](<docs/运行记录 Run Record/2026-11-03 本地入口与包适配验收.md>)。日常仍采用本地验证；本轮另已配置获授权的macOS只读专项Actions，不作为已通过的跨平台支持证据。
+已发布入口适配验证：默认 25 项 Rust、开发配置 33 项 Rust、31 项网页 JS 全部通过，release 与源码包构建验证通过。原仓库运行曾遇 Cargo 文件访问拒绝，成功结果来自逐字节核对的一致副本，详见[入口适配验收](<docs/记录 Records/运行记录 Run Record/2026-11-03 本地入口与包适配验收.md>)。日常仍采用本地验证；本轮另已配置获授权的macOS只读专项Actions，不作为已通过的跨平台支持证据。
 
 Windows完整打包命令：`./scripts/package.ps1 -WindowBuildDirectory target/release`，窗口先由 `./scripts/build-window.ps1` 构建。`./scripts/build-installer.ps1 -Compiler NSIS路径 -WindowBuildDirectory target/release`生成安装包。`./scripts/package.ps1`，默认读取 target/release，输出 dist 下的 Windows ZIP 和 SHA256SUMS.txt，已有产物不覆盖。该脚本不清理、不上传。
 
@@ -100,7 +100,7 @@ src 内职责以代码结构设计为准，外围目录可调整。target 和 .t
 - [代码结构设计 Code Structure Design](<docs/代码结构设计 Code Structure Design CPU 内存清理.md>)：源码模块和状态映射
 - [开发计划 Development Plan](<docs/开发计划 Development Plan CPU 内存清理.md>)：发布收尾与后续边界
 - [缺陷记录 Bug Report](<docs/缺陷记录 Bug Report CPU 内存清理.md>)：活动缺陷
-- [开发记录 Development Record](<docs/开发记录 Development Record/README.md>)、[运行记录 Run Record](<docs/运行记录 Run Record/README.md>)：历史调整与实际证据
+- [开发记录 Development Record](<docs/记录 Records/开发记录 Development Record/README.md>)、[运行记录 Run Record](<docs/记录 Records/运行记录 Run Record/README.md>)：历史调整与实际证据
 
 ## 执行约定
 
@@ -149,7 +149,7 @@ Rust `Memory` 的提交量/上限改为 `Option<u64>`，新增可用量口径和
 
 项目自有代码继续采用MIT，分发包附[第三方通知](THIRD_PARTY_NOTICES.txt)，涵盖固定依赖及WebView2加载器的原始通知；未包含完整WebView2 Runtime。
 
-最终交付、附件摘要及只读验收见[0.5.0发布验收](<docs/运行记录 Run Record/2026-11-05 0.5.0发布验收.md>)。
+最终交付、附件摘要及只读验收见[0.5.0发布验收](<docs/记录 Records/运行记录 Run Record/2026-11-05 0.5.0发布验收.md>)。
 
 ## Agent Skill 接入
 

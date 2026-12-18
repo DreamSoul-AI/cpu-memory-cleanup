@@ -37,13 +37,13 @@
 
 # 四、Rust同进程接入
 
-通过本仓库Cargo库引用 `cpu_memory_cleanup::{Application, Target}`。Application::default选择实际系统，Application::new接受System隔离实现，构造本身不读取。Windows 开发对照可显式启用 Cargo feature `experimental-quota`，调用 `system::windows::quota_only_global_candidate()` 并注入 `Application::new`。构造不读取或维护，只有全局路径省略查询，明确目标仍核验创建身份和可选路径。仅启用 feature 不会改变默认工厂、CLI、HTTP 或规则装配，没有新增工具或网页模式。候选已做真实探索对照，但全局覆盖不足、顺序未平衡，不能据此判断更快或切换默认，详见[真实工作集对照](<运行记录 Run Record/2026-11-03 真实工作集对照.md>)。
+通过本仓库Cargo库引用 `cpu_memory_cleanup::{Application, Target}`。Application::default选择实际系统，Application::new接受System隔离实现，构造本身不读取。Windows 开发对照可显式启用 Cargo feature `experimental-quota`，调用 `system::windows::quota_only_global_candidate()` 并注入 `Application::new`。构造不读取或维护，只有全局路径省略查询，明确目标仍核验创建身份和可选路径。仅启用 feature 不会改变默认工厂、CLI、HTTP 或规则装配，没有新增工具或网页模式。候选已做真实探索对照，但全局覆盖不足、顺序未平衡，不能据此判断更快或切换默认，详见[真实工作集对照](<记录 Records/运行记录 Run Record/2026-11-03 真实工作集对照.md>)。
 
 公开方法为memory_status、memory_targets、memory_cleanup、memory_process_cleanup、memory_batch_cleanup及memory_result，维护传记录基目录、明确确认和取消标志。HTTP调用同一库，不经过CLI子进程。
 
 # 五、验证与采用限制
 
-本轮静态目录、旧真实记录只读回看、隔离库与HTTP检查、正式网页一次真实全局整理已执行，见 [Rust验收记录](<运行记录 Run Record/2026-11-02 Rust原生网页验收.md>)。定向/批次与规则真实动作未执行。工具可本地调用不代表已安装到其他项目、Knowledge固定链接已更新或已发布新包。宿主采用前固定实际提交和产物校验值，按用户范围开放读取与维护。
+本轮静态目录、旧真实记录只读回看、隔离库与HTTP检查、正式网页一次真实全局整理已执行，见 [Rust验收记录](<记录 Records/运行记录 Run Record/2026-11-02 Rust原生网页验收.md>)。定向/批次与规则真实动作未执行。工具可本地调用不代表已安装到其他项目、Knowledge固定链接已更新或已发布新包。宿主采用前固定实际提交和产物校验值，按用户范围开放读取与维护。
 
 
 # 六、开发性能对照入口
@@ -61,10 +61,10 @@ cargo run --release --locked --features experimental-quota --example workingset-
 
 会话目录包含 session.json、每方法的 started/before/结果附件及 runs/ 原始报告。方法在准备前已登记消耗，意图写入失败不会派发。before观测在负载恢复后取得，after观测在负载读回前取得。后观测和报告记账可能使页面重新驻留，读回不是紧接系统调用的精确缺页成本，间隔单列。
 
-全局前后观测不能证明候选句柄的原子身份、其他应用负载恢复或系统背景活动相同。起点差异超过5%的探索容差、身份缺失或变化、覆盖不全、原始非完整终态、计时缺口、负载核验失败都会列入 issues。总量接近也不证明每项状态相同。一次自有进程对照不能解释全局三秒长尾，没有配对重复和顺序平衡前不据此切换默认。实现与实际执行范围见 [性能对照准备验收](<运行记录 Run Record/2026-11-03 性能对照准备验收.md>)。
+全局前后观测不能证明候选句柄的原子身份、其他应用负载恢复或系统背景活动相同。起点差异超过5%的探索容差、身份缺失或变化、覆盖不全、原始非完整终态、计时缺口、负载核验失败都会列入 issues。总量接近也不证明每项状态相同。一次自有进程对照不能解释全局三秒长尾，没有配对重复和顺序平衡前不据此切换默认。实现与实际执行范围见 [性能对照准备验收](<记录 Records/运行记录 Run Record/2026-11-03 性能对照准备验收.md>)。
 
 # 历史方案定位
-原章节和旧执行约定归档到 [Rust迁移前工具接入基线](<开发记录 Development Record/2026-11-02 Rust迁移前工具接入基线.md>)。历史记录中的提交、路径和验收状态保留原义。
+原章节和旧执行约定归档到 [Rust迁移前工具接入基线](<记录 Records/开发记录 Development Record/2026-11-02 Rust迁移前工具接入基线.md>)。历史记录中的提交、路径和验收状态保留原义。
 
 <!-- 历史章节锚点仅供旧记录定位，不表示旧合同继续适用。 -->
 <a id="一接入范围与固定版本"></a>
@@ -87,17 +87,17 @@ Cargo源码包用于库接入及Rust构建，包含当前源码、嵌入资源�
 
 # 九、实际Agent调用与平台能力
 
-Codex已按明确授权通过CLI完成128 MiB自有进程一次整理、内容校验与memory_result回看，见[真实工具验收](<运行记录 Run Record/2026-11-05 安装器与Agent跨平台验收.md>)。自定义工具目录不是MCP；当前不安装另一套适配服务。
+Codex已按明确授权通过CLI完成128 MiB自有进程一次整理、内容校验与memory_result回看，见[真实工具验收](<记录 Records/运行记录 Run Record/2026-11-05 安装器与Agent跨平台验收.md>)。自定义工具目录不是MCP；当前不安装另一套适配服务。
 
 Linux候选支持memory_status和memory_targets的真实读取，不支持主动整理。HTTP会话按读取与维护能力分别呈现；调用方不能从读取available推导维护可用。macOS arm64候选已接入真实只读；不提供主动整理。
 
-本轮同构建10769c12f88e0dd2的CLI与内置浏览器各完成一次自有128 MiB负载维护、完整内容校验及回看，见[双入口真实验收](<运行记录 Run Record/2026-11-05 小窗口与双入口真实验收.md>)。这不扩大为其他应用或自动规则的授权，也不代替原生窗口可见体验验收。
+本轮同构建10769c12f88e0dd2的CLI与内置浏览器各完成一次自有128 MiB负载维护、完整内容校验及回看，见[双入口真实验收](<记录 Records/运行记录 Run Record/2026-11-05 小窗口与双入口真实验收.md>)。这不扩大为其他应用或自动规则的授权，也不代替原生窗口可见体验验收。
 
 # 十、跨平台指标候选合同
 
 0.5.0的physical增加available_kind及可选compressed_bytes；Mac的free_and_inactive_estimate表示空闲与非活跃页估算，不等同Windows可用量。commit的used_bytes/limit_bytes允许null，status为measured/unavailable/partial，调用方不得把null转成0。Rust Memory结构体提交字段改为Option，新口径和压缩字段可由Default初始化；这是相对0.4.0的API变化。Mac仅只读，维护能力为空，不从读取成功推断可以整理。
 
-静态目录新增platform_capabilities，不采样即可识别本平台reading与maintenance。只读平台的维护请求在Application及HTTP前置拒绝，不写入维护意图、不读取维护前快照、不派发系统调用；自动规则不能启用。Mac具体构建和真实验证见[产品只读验收](<运行记录 Run Record/2026-11-05 macOS产品只读验收.md>)。
+静态目录新增platform_capabilities，不采样即可识别本平台reading与maintenance。只读平台的维护请求在Application及HTTP前置拒绝，不写入维护意图、不读取维护前快照、不派发系统调用；自动规则不能启用。Mac具体构建和真实验证见[产品只读验收](<记录 Records/运行记录 Run Record/2026-11-05 macOS产品只读验收.md>)。
 
 # 十一、Agent Skill 首次准备与更新
 
@@ -105,6 +105,6 @@ Knowledge 的 cpu-memory-cleanup Skill 只保存指令、元数据和安装说�
 
 版本、构建和摘要不写死。不同 tag/附件摘要的程序分别部署，保存 install-receipt.json 及文件摘要；复用先核对摘要，再静态核对身份和工具目录。任务内固定返回的可执行路径，新任务再检查更新，不终止旧任务或覆盖旧程序。接口与能力按实际 --tool-info 使用，不要求工具永远只有六项。
 
-初始化与更新不采样、不清理、不启用规则。安装 Skill 不等于持续维护授权，同机命令能力也不等于远程控制。test-runtime.ps1 为开发验证入口，会执行真实只读，不在每次使用时运行。实际证据见[初始化验收](<运行记录 Run Record/2026-11-06 Agent Skill初始化验收.md>)。新增接入只在本地，公开首次初始化还需同步产品代码与 Knowledge。
+初始化与更新不采样、不清理、不启用规则。安装 Skill 不等于持续维护授权，同机命令能力也不等于远程控制。test-runtime.ps1 为开发验证入口，会执行真实只读，不在每次使用时运行。实际证据见[初始化验收](<记录 Records/运行记录 Run Record/2026-11-06 Agent Skill初始化验收.md>)。新增接入只在本地，公开首次初始化还需同步产品代码与 Knowledge。
 
 本地新构建的普通调用默认只返回 stdout，不创建 report.json、timing.json 或运行目录。--no-record 明确禁止保存，与 --output-dir 互斥。仅用户主动要求保存时才传目录，此时仍执行动作前保存和失败阻断，既有网页/桌面也继续显式保存。无记录结果 output_dir 为 null，memory_result 仅用于实际保存过的结果；Run ID 不表示已持久化。初始化返回实际 result_persistence，不再提供诱导普通调用写记录的默认目录。缺少无记录能力的旧版应拒绝普通维护，不能去掉保证参数重试。
