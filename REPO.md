@@ -63,3 +63,8 @@ CPU 内存读取、整理及 CLI、桌面与网页入口。按 README 的平台�
 ## 当前 docs 文档布局
 
 当前生效的设计、计划、使用指南及各课题调研平铺在 `docs/` 根目录，由 [文档导航](docs/README.md) 提供入口。按日流水归入 `docs/记录 Records/` 下的开发、运行和研究记录目录。新增正文按主题分篇，不再建立计划、设计、开发或调研分类壳子。此约定承接 [Workspace 方案 A](https://github.com/DreamSoul-AI/workspace/blob/3031d8b68fbd3e173282ecd8120d8f0be782a486/templates/software-engineering/AGENTS.template.md)，文档角色和既有历史事实按原文保留。
+
+
+## Workspace 正式采用 2026年12月27日
+
+- 局部采用 [Workspace 2eab7d4](https://github.com/DreamSoul-AI/workspace/tree/2eab7d465178b34988bbe8430716d1199bc13272)（[PR #176](https://github.com/DreamSoul-AI/workspace/pull/176)）的平台规范从本地起稿选择、系列类型接课题及完整大纲题名、中文页面标题层级和规范名称入口。现有空白 USER.template.md 接入平台选择字段，真实 USER 不进入分发。保留项目专有规则、既有固定入口、文档布局与原整版采用基线，不批量改名业务文档。
