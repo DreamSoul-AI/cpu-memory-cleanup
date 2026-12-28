@@ -68,3 +68,5 @@ CPU 内存读取、整理及 CLI、桌面与网页入口。按 README 的平台�
 ## Workspace 正式采用 2026年12月27日
 
 - 局部采用 [Workspace 2eab7d4](https://github.com/DreamSoul-AI/workspace/tree/2eab7d465178b34988bbe8430716d1199bc13272)（[PR #176](https://github.com/DreamSoul-AI/workspace/pull/176)）的平台规范从本地起稿选择、系列类型接课题及完整大纲题名、中文页面标题层级和规范名称入口。现有空白 USER.template.md 接入平台选择字段，真实 USER 不进入分发。保留项目专有规则、既有固定入口、文档布局与原整版采用基线，不批量改名业务文档。
+
+- 2026年12月28日适用增量：[Workspace 8439592](https://github.com/DreamSoul-AI/workspace/tree/8439592991174e0c1bab411b7c83f81474b86506)。采用可见个人配置入口与相对链接、私有同步范围保留、本地及远端算力使用边界；仅补已有空白个人模板的可选字段，保留项目专有约定、真实个人配置、原整版基线和其他在途改动。
