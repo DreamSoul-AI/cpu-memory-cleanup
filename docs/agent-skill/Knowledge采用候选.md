@@ -1,7 +1,48 @@
 # Knowledge 采用候选
 
-由产品仓交给原 Learn 单一采用流程，Knowledge 本轮不并行写入。
+## 责任与实际状态
 
-建议 CPU Memory Cleanup 双语目录简介增加 CLI 与 stdio MCP 接入，安装链接继续指向产品。MCP 配置正文维护在产品 docs/agent-skill/MCP.md，Knowledge 不复制 Rust 服务或安装脚本。公开说明应在新版本发布并验证后切换。
+产品仓维护完整 Skill、说明、安装脚本和 Rust MCP 服务；Knowledge 由现有 Learn 单一采用流程维护发现、安装与发布入口，不另建服务实现。接收责任对话为 Learn `01a29a52-c5a8-7202-96d5-6f741b96fc18`。本候选可供其回读，尚未提交到 Knowledge，也不表示全员安装。
 
-当前隔离安装和独立子进程客户端的发现、真实只读及维护拒绝路径通过。未运行真实清理，未注册用户聊天宿主全局配置，尚未发布新 Release。本文件是完整采用候选。
+本地分支 `codex/mcp-agent-tool`，实现提交 `b6721e1`，计划与设计提交 `43e5e2266190ae2e0360d789983b4c7e49076448`。工作树为 `C:/Users/Administrator/.codex/worktrees/mcp-tool/cpu-memory-cleanup`，原产品工作区在途内容保持。
+
+源码版本仍显示0.5.2，MCP构建身份为 `84a0d5514ff53ee7`。旧正式0.5.2没有MCP；本地候选不能覆盖旧Release或沿用旧摘要。新版本号与发布尚未执行。
+
+## 采用内容
+
+Knowledge 中文发现说明建议为：
+
+> CPU 内存清理：调用同机 Rust 工具读取真实内存、发现进程，并在明确授权下整理工作集；支持 CLI 与 stdio MCP。完整 Skill、安装、平台边界和更新方式由产品仓维护。
+
+英文说明建议为：
+
+> CPU Memory Cleanup: a local Rust tool for reading memory, discovering processes, and explicitly authorized working-set maintenance, available through CLI and stdio MCP. The product repository owns the full Skill, installation, platform limits, and updates.
+
+公共产品入口：[产品仓库](https://github.com/DreamSoul-AI/cpu-memory-cleanup)、[正式发布](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases)。本轮新增说明须等相关提交公开后再链接实际合入分支；不可先发布指向不存在的main文件。安装正文以 [MCP 接入](MCP.md)、[完整中文指南](README_zh.md) 为准。Knowledge 保留既有入口，直到新发布安装验收通过，不删除其他任务的在途修改。
+
+## 固定包与校验
+
+以下均为本机候选，路径相对上述工作树；不是公开下载链接。
+
+| 产物 | 路径 | SHA-256 |
+| --- | --- | --- |
+| 便携程序包 | `.tmp/mcp-validation/package-final-regression/cpu-memory-cleanup-v0.5.2-windows-x64.zip` | `7858C87DB07B18EBD8E1A8B2A306D36AB827516A4F3C5CC0189F739DBD42C03E` |
+| Skill 指令包 | `.tmp/mcp-validation/skill-acceptance/cpu-memory-cleanup-skill.zip` | `42B81A1E729AC770F4FAADE6136B0BB78E80946B9E17AFBFF1E54A45578A9578` |
+| 已隔离安装的 EXE | `.tmp/mcp-validation/installed-acceptance/cpu-memory-cleanup.exe` | `F75A3380A81F9AE69CBDBD643ECEEDF8F8545FE4FB8F265F689B9546E0CC0439` |
+
+包是本轮实现的验收快照，后续文档修订或正式版本重打包必须重算摘要。Skill 指令包不自带运行时；配合便携程序包安装，不能声称单个指令ZIP已提供离线完整运行环境。
+
+## 安装与调用验收条件
+
+1. 从新目录解压便携包，使用包内 `scripts/agent-skill/install-mcp.ps1`，显式传 `-ExecutablePath` 和新的 `-InstallDirectory`。对照实际安装回执的摘要与构建身份；旧版静态目录没有MCP时必须拒绝。
+2. 安装器产生 `mcp.json`，默认参数为 `["--mcp"]`。由用户或已授权宿主配置流程加入其配置，保留其他条目；安装器不自动修改全局宿主。
+3. 协议客户端完成 initialize、initialized、tools/list。默认只出现 `memory_status`、`memory_targets`、`memory_result`；两次真实内存读取返回有效容量，`output_dir=null`，不创建运行记录。
+4. 默认会话拒绝清理；显式 `--allow-maintenance` 会话可发现六项工具，但缺少确认或 `confirmed=false` 必须拒绝。此步骤不用真实清理验收。只有实际用户授权才可调用维护。
+5. 使用产品 `scripts/agent-skill/test-mcp.py` 对实际安装EXE重复验收。维护失败须保留部分成功事实，不扩大范围或自动重试；当前协议串行，无进行中取消及跨实例互斥。
+6. 正式发布后重新从实际公开附件安装，重复上述验收，并验证既有CLI入口仍在；随后 Learn 才切换 Knowledge 安装与发布链接。宿主注册须另有实际发现/调用证据，协议子进程通过不等于宿主已注册。
+
+## 已有证据与剩余
+
+35项测试、严格Clippy、优化构建、ZIP逐文件校验、隔离安装、真实只读和维护拒绝均通过，见 [MCP 验收](MCP验收.md)。用户随后在本对话明确授权一次真实全局整理，已通过MCP执行：536个成功、19个跳过、2个拒绝访问，整体partial，约4.5秒；同次已用物理内存约下降5.5GiB。没有自动规则、进程结束或每次运行记录落盘。该次授权不延伸到Knowledge采用或后续自动清理。
+
+尚余：产品PR集成、新版本及公开附件发布、实际宿主注册验收、Learn采用后的Knowledge回读。本候选备齐不代表这些事项已经完成。产品维护方负责实现与发布，Learn只接入已验证入口。
