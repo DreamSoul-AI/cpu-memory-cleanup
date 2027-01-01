@@ -1,6 +1,6 @@
 # MCP 工具接入
 
-当前开发分支新增 Rust stdio MCP，复用现有 Application 与 CLI 分派。既有 v0.5.2 Release 尚未携带此能力。以实际 --tool-info 的 mcp.transport=stdio 为准，本轮尚未发布新版本。
+当前0.5.3候选开发分支新增 Rust stdio MCP，复用现有 Application 与 CLI 分派。既有 v0.5.2 Release 尚未携带此能力。以实际 --tool-info 的 mcp.transport=stdio 为准，本轮尚未发布新版本。
 
 ## 安装与宿主配置
 

@@ -2,11 +2,11 @@
 
 ## 责任与实际状态
 
-产品仓维护完整 Skill、说明、安装脚本和 Rust MCP 服务；Knowledge 由现有 Learn 单一采用流程维护发现、安装与发布入口，不另建服务实现。接收责任对话为 Learn `01a29a52-c5a8-7202-96d5-6f741b96fc18`。本候选可供其回读，尚未提交到 Knowledge，也不表示全员安装。
+产品仓维护完整 Skill、说明、安装脚本和 Rust MCP 服务；Knowledge 由现有 Learn 单一采用流程维护发现、安装与发布入口，不另建服务实现。接收责任为现有 Learn 单一采用流程。本候选已由协调方交接；Knowledge 是否已采用仍待实际回读，不表示全员安装。
 
-本地分支 `codex/mcp-agent-tool`，实现提交 `b6721e1`，计划与设计提交 `43e5e2266190ae2e0360d789983b4c7e49076448`。工作树为 `C:/Users/Administrator/.codex/worktrees/mcp-tool/cpu-memory-cleanup`，原产品工作区在途内容保持。
+本地分支 `codex/mcp-agent-tool`，实现提交 `b6721e1`，计划与设计提交 `43e5e2266190ae2e0360d789983b4c7e49076448`。原产品工作区在途内容保持，隔离工作树位置由本机交接说明提供。
 
-源码版本仍显示0.5.2，MCP构建身份为 `84a0d5514ff53ee7`。旧正式0.5.2没有MCP；本地候选不能覆盖旧Release或沿用旧摘要。新版本号与发布尚未执行。
+首轮验收源码版本显示0.5.2，MCP构建身份为 `84a0d5514ff53ee7`；当前候选已升为0.5.3，构建身份 `bd965cd29fe6c8c9`。旧正式0.5.2没有MCP；本地候选不能覆盖旧Release或沿用旧摘要。版本已更新，公开发布尚未执行。
 
 ## 采用内容
 
@@ -20,7 +20,7 @@ Knowledge 中文发现说明建议为：
 
 公共产品入口：[产品仓库](https://github.com/DreamSoul-AI/cpu-memory-cleanup)、[正式发布](https://github.com/DreamSoul-AI/cpu-memory-cleanup/releases)。本轮新增说明须等相关提交公开后再链接实际合入分支；不可先发布指向不存在的main文件。安装正文以 [MCP 接入](MCP.md)、[完整中文指南](README_zh.md) 为准。Knowledge 保留既有入口，直到新发布安装验收通过，不删除其他任务的在途修改。
 
-## 固定包与校验
+## 首轮验收快照与校验
 
 以下均为本机候选，路径相对上述工作树；不是公开下载链接。
 
@@ -46,3 +46,16 @@ Knowledge 中文发现说明建议为：
 35项测试、严格Clippy、优化构建、ZIP逐文件校验、隔离安装、真实只读和维护拒绝均通过，见 [MCP 验收](MCP验收.md)。用户随后在本对话明确授权一次真实全局整理，已通过MCP执行：536个成功、19个跳过、2个拒绝访问，整体partial，约4.5秒；同次已用物理内存约下降5.5GiB。没有自动规则、进程结束或每次运行记录落盘。该次授权不延伸到Knowledge采用或后续自动清理。
 
 尚余：产品PR集成、新版本及公开附件发布、实际宿主注册验收、Learn采用后的Knowledge回读。本候选备齐不代表这些事项已经完成。产品维护方负责实现与发布，Learn只接入已验证入口。
+
+
+## 当前0.5.3候选
+
+已重新优化构建、打包、全新隔离安装，再次通过只读与维护拒绝协议验收。没有再执行清理。后续采用以本节新候选为准，上表为先前测试快照。
+
+| 产物 | 相对工作树路径 | SHA-256 |
+| --- | --- | --- |
+| Windows便携包 | `.tmp/mcp-v053/portable/cpu-memory-cleanup-v0.5.3-windows-x64.zip` | `78E45C9E3D0FBFB53A75246A9362CC70EF8388AF956C3F75B705F7ED2E276752` |
+| Skill指令包 | `.tmp/mcp-v053/skill/cpu-memory-cleanup-skill.zip` | `10C7615DD3BDBB8CCDFA52EC369EF212B701A3599D9DDBEF70BB77BA32375F7B` |
+| 隔离安装EXE | `.tmp/mcp-v053/installed/cpu-memory-cleanup.exe` | `412E3C61393338E5DC48713BB329E8505703958B7B405BA8B7FF4B7C13978606` |
+
+发布审阅与宿主接入准备见 [0.5.3 集成验收](MCP集成验收.md)。Knowledge 正式链接须等产品合入、正式发布及公开附件安装验收完成后切换。
