@@ -54,8 +54,15 @@ Knowledge 中文发现说明建议为：
 
 | 产物 | 相对工作树路径 | SHA-256 |
 | --- | --- | --- |
-| Windows便携包 | `.tmp/mcp-v053/portable/cpu-memory-cleanup-v0.5.3-windows-x64.zip` | `78E45C9E3D0FBFB53A75246A9362CC70EF8388AF956C3F75B705F7ED2E276752` |
-| Skill指令包 | `.tmp/mcp-v053/skill/cpu-memory-cleanup-skill.zip` | `10C7615DD3BDBB8CCDFA52EC369EF212B701A3599D9DDBEF70BB77BA32375F7B` |
+| Windows便携包 | `.tmp/mcp-v053/skill-fix/fixed-portable/cpu-memory-cleanup-v0.5.3-windows-x64.zip` | `E96B84D274E20BB8B5F4F830E3D3E4E58034CC26D96E5C5D15CAAA921AEF67D6` |
+| Skill指令包 | `.tmp/mcp-v053/skill-fix/fixed-package/cpu-memory-cleanup-skill.zip` | `B54DFB8AEE81ED9CD5F7296F1B9DCFCE675AC92B2264CCAEBF496D1834EE971B` |
 | 隔离安装EXE | `.tmp/mcp-v053/installed/cpu-memory-cleanup.exe` | `412E3C61393338E5DC48713BB329E8505703958B7B405BA8B7FF4B7C13978606` |
 
 发布审阅与宿主接入准备见 [0.5.3 集成验收](MCP集成验收.md)。Knowledge 正式链接须等产品合入、正式发布及公开附件安装验收完成后切换。
+
+
+## 分发审阅修复
+
+独立审阅发现原Skill ZIP缺THIRD_PARTY_NOTICES.txt，真实解压安装会在复制EXE后失败。已在本地按原包复现并保留首错与残留，不删除旧目录。修复后清单包含12个文件，安装器在创建目录前检查LICENSE和第三方声明；缺依赖拒绝时未创建目录。
+
+使用更新后的真实Skill ZIP解压所得安装器及已验EXE，在`.tmp/mcp-v053/skill-fix/fixed-install/`实际安装成功，生成mcp.json及安装回执，并通过默认MCP发现、两次真实内存读取及维护拒绝。没有清理。上节当前0.5.3表已经换成修复后的包摘要，旧包不再作为采用候选。Rust源码与EXE未改，构建身份和EXE摘要不变。
