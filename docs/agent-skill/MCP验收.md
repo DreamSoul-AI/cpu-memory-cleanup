@@ -16,6 +16,8 @@
 - 同一会话未知参数/方法返回协议错误，后续ping与真实只读仍可继续
 - 便携包解压，使用包内安装器安装到新隔离目录，实际 EXE 再跑上述验收通过
 - 验收真实总内存50586136576 bytes，最后一次可用9176252416 bytes，仅代表读取时刻
+- 旧正式版0.5.2因缺少 MCP 静态能力被安装器明确拒绝，未创建安装目录
+- 最终便携包流式压缩回归通过，ZIP 内文件逐项摘要一致
 - 结果completion=success、action=null、output_dir=null，无每次调用运行文件
 
 原始证据保存在本工作树 .tmp/mcp-validation/acceptance.json、host-config.json，以及 installed-acceptance/install-receipt.json。本机独立安装入口是同目录 installed-acceptance/cpu-memory-cleanup.exe，使用参数 --mcp；身份与摘要按安装回执核对。便携候选在 portable-acceptance/，Skill 指令包在 skill-acceptance/。
