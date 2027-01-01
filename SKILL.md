@@ -56,3 +56,7 @@ description: 在 Windows 上初始化 CPU 内存清理工具、读取真实内�
 也不创建定时规则。明确开展产品维护或指定归档时按该项范围处理。
 
 [中文安装和更新](docs/agent-skill/README_zh.md) · [English guide](docs/agent-skill/README.md)
+
+## MCP 开发入口
+
+宿主支持 MCP 时，核实际 EXE 的 --tool-info 是否具备 mcp.transport。具备能力后用 --mcp 默认只读启动，维护继续核本次授权。安装和宿主配置见 [MCP 接入](docs/agent-skill/MCP.md)。

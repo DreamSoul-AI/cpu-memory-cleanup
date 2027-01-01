@@ -28,7 +28,7 @@ foreach ($taskFile in @('cpu-memory-cleanup.exe', 'memory-cleanup.exe')) {
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'memory-cleanup.cmd') -Destination (Join-Path $taskStage 'scripts')
 $taskAgentSetup = Join-Path $taskStage 'scripts/agent-skill'
 New-Item -ItemType Directory -Path $taskAgentSetup | Out-Null
-Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'agent-skill/install-runtime.ps1'), (Join-Path $PSScriptRoot 'agent-skill/release.ps1') -Destination $taskAgentSetup
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'agent-skill/install-runtime.ps1'), (Join-Path $PSScriptRoot 'agent-skill/release.ps1'), (Join-Path $PSScriptRoot 'agent-skill/install-mcp.ps1') -Destination $taskAgentSetup
 Copy-Item -LiteralPath LICENSE, THIRD_PARTY_NOTICES.txt -Destination $taskStage
 if ($WindowBuildDirectory) {
     $taskWindowBuild = (Resolve-Path -LiteralPath $WindowBuildDirectory).Path
@@ -47,7 +47,7 @@ CPU 内存清理 $taskVersion · Windows x64
 关闭服务请使用网页“停止服务”，仅关闭标签页不会停止服务。
 无需安装 Rust、Node 或 Python。网页结果保存在解压目录的 .test-results/rust-runs。
 CLI/Agent 普通工具调用默认只返回 JSON，不生成运行记录；--no-record 明确禁止保存，--output-dir DIR 才显式保存。
-Agent 初始化脚本位于 scripts/agent-skill/，产品代码不放入 Knowledge 技能包。
+Agent 初始化及 MCP 安装脚本位于 scripts/agent-skill/；MCP 可用本包 CLI 加 --mcp 启动，默认只读。
 
 工作集整理不删除应用数据，后续访问可能重新驻留。容量变化不保证提速。
 若端口被旧版本占用，先在旧网页停止服务，不结束其他程序。
@@ -58,8 +58,47 @@ Windows包提供真实整理。Linux/macOS为另行打包的只读版本，不�
 源码与MIT：https://github.com/DreamSoul-AI/cpu-memory-cleanup
 构建标识：$($taskInfo.build_id)
 "@ | Set-Content (Join-Path $taskStage '使用说明.txt') -Encoding utf8
-[ordered]@{ version = $taskVersion; build_id = $taskInfo.build_id; architecture = 'windows-x64'; files = @(Get-ChildItem (Join-Path $taskStage 'target/release/*.exe') | Get-FileHash -Algorithm SHA256 | Select-Object @{n='name';e={Split-Path $_.Path -Leaf}}, Hash) } | ConvertTo-Json -Depth 4 | Set-Content (Join-Path $taskStage 'manifest.json') -Encoding utf8
-Compress-Archive -Path (Join-Path $taskStage '*') -DestinationPath $taskZip
+[ordered]@{ version = $taskVersion; build_id = $taskInfo.build_id; architecture = 'windows-x64'; files = @(Get-ChildItem (Join-Path $taskStage 'target/release/*.exe') | ForEach-Object {
+    $taskSourceDirectory = if ($_.Name -eq 'memory-cleanup-window.exe' -and $WindowBuildDirectory) { $taskWindowBuild } else { $taskBuild }
+    [pscustomobject]@{name=$_.Name; Hash=(Get-FileHash -LiteralPath (Join-Path $taskSourceDirectory $_.Name) -Algorithm SHA256).Hash}
+}) } | ConvertTo-Json -Depth 4 | Set-Content (Join-Path $taskStage 'manifest.json') -Encoding utf8
+# Allow short-lived sharing locks after executable copies to settle.
+$taskStagedHashes = @{}
+foreach ($taskCopiedFile in Get-ChildItem -LiteralPath $taskStage -Recurse -File) {
+    for ($taskAttempt = 0; ; $taskAttempt++) {
+        try {
+            $taskProbe = [IO.File]::Open($taskCopiedFile.FullName, 'Open', 'Read', 'Read')
+            try {
+                $taskHasher = [Security.Cryptography.SHA256]::Create()
+                try { $taskStagedHashes[$taskCopiedFile.FullName] = [Convert]::ToHexString($taskHasher.ComputeHash($taskProbe)) }
+                finally { $taskHasher.Dispose() }
+            } finally { $taskProbe.Dispose() }
+            break
+        } catch [IO.IOException] {
+            $taskNativeError = $_.Exception.HResult -band 0xffff
+            if ($taskNativeError -notin @(32, 33) -or $taskAttempt -ge 30) { throw }
+            Start-Sleep -Milliseconds 100
+        }
+    }
+}
+$taskZipFile = [IO.File]::Open($taskZip, 'CreateNew', 'ReadWrite', 'None')
+$taskZipWriter = [IO.Compression.ZipArchive]::new($taskZipFile, [IO.Compression.ZipArchiveMode]::Create)
+try {
+    foreach ($taskFile in Get-ChildItem -LiteralPath $taskStage -Recurse -File) {
+        for ($taskAttempt = 0; ; $taskAttempt++) {
+            try { $taskInput = [IO.File]::Open($taskFile.FullName, 'Open', 'Read', 'Read'); break }
+            catch [IO.IOException] {
+                if (($_.Exception.HResult -band 0xffff) -notin @(32, 33) -or $taskAttempt -ge 30) { throw }
+                Start-Sleep -Milliseconds 100
+            }
+        }
+        $taskRelative = [IO.Path]::GetRelativePath($taskStage, $taskFile.FullName).Replace('\', '/')
+        $taskEntry = $taskZipWriter.CreateEntry($taskRelative)
+        $taskOutput = $taskEntry.Open()
+        try { $taskInput.CopyTo($taskOutput) }
+        finally { $taskInput.Dispose(); $taskOutput.Dispose() }
+    }
+} finally { $taskZipWriter.Dispose(); $taskZipFile.Dispose() }
 # Compress-Archive can emit a non-terminating file-lock error and leave a partial ZIP.
 # Verify every staged file before publishing its checksum or reporting success.
 $taskArchive = [IO.Compression.ZipFile]::OpenRead($taskZip)
@@ -72,7 +111,7 @@ try {
         $taskDigest = [Security.Cryptography.SHA256]::Create()
         try { $taskEntryHash = [Convert]::ToHexString($taskDigest.ComputeHash($taskStream)) }
         finally { $taskStream.Dispose(); $taskDigest.Dispose() }
-        if ($taskEntryHash -ne (Get-FileHash -LiteralPath $taskStagedFile.FullName -Algorithm SHA256).Hash) {
+        if ($taskEntryHash -ne $taskStagedHashes[$taskStagedFile.FullName]) {
             throw "ZIP file differs from staging: $taskRelative"
         }
     }

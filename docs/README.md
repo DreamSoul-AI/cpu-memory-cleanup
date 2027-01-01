@@ -11,6 +11,7 @@ CPU 内存读取、整理及 CLI、桌面与网页入口。按 README 的平台�
 | 开发计划 | [开发计划](<开发计划 Development Plan CPU 内存清理.md>) |
 | 缺陷记录 | [缺陷记录](<缺陷记录 Bug Report CPU 内存清理.md>) |
 | 通用调研 | [通用调研 General Research CPU 内存清理.md](<通用调研 General Research CPU 内存清理.md>) |
+| MCP 安装与验收 | [MCP 接入](agent-skill/MCP.md)、[验收](agent-skill/MCP验收.md)、[Knowledge 采用候选](agent-skill/Knowledge采用候选.md) |
 | 工具接入 | [工具接入 Tool Integration CPU 内存清理.md](<工具接入 Tool Integration CPU 内存清理.md>) |
 | 开发记录 | [README.md](<记录 Records/开发记录 Development Record/README.md>) |
 | 运行记录 | [README.md](<记录 Records/运行记录 Run Record/README.md>) |

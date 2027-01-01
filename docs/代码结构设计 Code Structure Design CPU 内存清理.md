@@ -189,7 +189,7 @@ feature 关闭与打开均通过格式、严格 Clippy 和 Cargo 检查，两种
 # 十三、安装打包与Agent实测映射
 安装源码放在scripts/windows/install.nsi，构建包装放在scripts/build-installer.ps1，读取已构建的两份EXE而不复制业务。安装快捷方式传明确output-dir到用户数据路径，launcher继续只负责正式网页入口。
 
-Agent端到端证据保存具体输入参数、CLI JSON及最终解释，先用现有六工具，不提前增加MCP实现。Linux平台适配进入system，现有Unix随机源已存在，计划中“随机源未实现”的描述需改为核对其目标平台运行证据。
+Agent端到端证据保存具体输入参数、CLI JSON及最终解释，先用现有六工具；本轮按明确需求新增 MCP 适配，见第二十章。Linux平台适配进入system，现有Unix随机源已存在，计划中“随机源未实现”的描述需改为核对其目标平台运行证据。
 
 # 十四、Linux只读适配映射
 system/linux.rs负责/proc/meminfo与进程stat/status解析，mod.rs按target_os装配。System增加cleanup_supported默认方法保持已有实现兼容，Linux覆盖为false，HTTP机制目录及网页维护控件据此禁用。读取与维护能力分离，CLI不能通过通用工具名把只读平台解释成支持整理。
@@ -229,3 +229,19 @@ contracts定义轻量CleanupProgress计数；Windows实例保存当前执行进�
 interaction/cli.rs 的工具请求默认无保存路径，显式 --output-dir 才落盘；--no-record 表示强制无记录，和保存目录冲突时在系统访问前拒绝。网页入口单独保留原默认目录，不把工具默认值用于网页。静态目录声明结果持久化能力，不靠产品版本猜测。
 
 scripts/agent-skill/install-runtime.ps1 返回运行时的实际记录能力，不再输出用于普通调用的默认保存参数。Knowledge 中的普通维护指令使用 --no-record，历史回看只适用于用户明确保存过的结果。旧已发布程序与本地新构建分别标识，不能替换正式包内文件并沿用旧摘要。
+
+
+# 二十、stdio MCP 接入映射
+
+对应架构第二十章，继续在既有 interaction 模块内分工：
+
+```text
+src/interaction/
+├── mod.rs    导出既有交互模块与 mcp
+├── cli.rs    识别 --mcp，提供现有目录和工具分派
+└── mcp.rs    stdio 会话、JSON-RPC、发现、参数及维护边界校验
+```
+
+mcp.rs 通过 cli 的同一工具分派进入 Application，不重复实现采样或整理。协议结果直接返回 content 与 structuredContent；默认强制无记录。其余 application、system 职责不变。
+
+外围 scripts/agent-skill/install-mcp.ps1 验静态能力、复制选定构建、核摘要、生成宿主中立配置；test-mcp.py 是开发协议客户端，不是运行时依赖。安装不覆盖旧目录或自动改宿主配置。包脚本复用原便携包和 Skill 包通道，维护完整性校验。安装与现有 CLI/Skill 入口并存，公开切换须等新版本正式验收。
