@@ -168,3 +168,7 @@ Rust `Memory` 的提交量/上限改为 `Option<u64>`，新增可用量口径和
 ## 研发维护
 
 维护入口见 [仓库约定](REPO.md) 和 [研发文档导航](docs/README.md)。
+
+## MCP 开发入口
+
+开发分支提供 --mcp 标准输入输出工具服务，默认只读并复用已有 Rust 业务。既有 v0.5.2 Release 尚未携带此能力。安装和宿主配置见 [MCP 接入](docs/agent-skill/MCP.md)。

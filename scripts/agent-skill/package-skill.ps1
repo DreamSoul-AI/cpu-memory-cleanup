@@ -13,8 +13,8 @@ if ([bool]$ArchivePath -ne [bool]$ReleaseMetadataPath) { throw 'ArchivePath and 
 $taskFiles = @(
     'SKILL.md', 'agents/openai.yaml', 'LICENSE',
     'docs/agent-skill/README.md', 'docs/agent-skill/README_zh.md',
-    'docs/agent-skill/runtime-operations.md',
-    'scripts/agent-skill/install-runtime.ps1', 'scripts/agent-skill/release.ps1'
+    'docs/agent-skill/runtime-operations.md', 'docs/agent-skill/MCP.md',
+    'scripts/agent-skill/install-runtime.ps1', 'scripts/agent-skill/release.ps1', 'scripts/agent-skill/install-mcp.ps1'
 )
 foreach ($taskFile in $taskFiles) {
     if (-not (Test-Path -LiteralPath (Join-Path $taskRoot $taskFile) -PathType Leaf)) {

@@ -74,7 +74,7 @@ pub fn catalog() -> Value {
             "input_schema":{"type":"object","properties":properties,"required":required,"additionalProperties":false},
             "command":{"executable":"cpu-memory-cleanup","args":argv}})
     }).collect();
-    json!({"tool_schema_version":1,"implementation":"rust","version":crate::VERSION,"build_id":crate::BUILD_ID,
+    json!({"mcp":{"transport":"stdio","args":["--mcp"],"maintenance_opt_in":"--allow-maintenance"},"tool_schema_version":1,"implementation":"rust","version":crate::VERSION,"build_id":crate::BUILD_ID,
         "output":"one JSON report on stdout","exit_codes":{"0":"完整成功","1":"partial/failed/unknown/cancelled，原始事实在JSON中","2":"参数或入口错误，原因在stderr"},
         "platform_capabilities":{"operating_system":std::env::consts::OS,"reading":cfg!(any(windows,target_os="linux",target_os="macos")),"maintenance":cfg!(windows)},
         "result_persistence":{"default":"stdout_only","no_record_option":"--no-record","save_option":["--output-dir","{directory}"],"history_requires_saved_result":true},
@@ -90,13 +90,21 @@ pub fn main(args: Vec<String>) -> i32 {
     }
 }
 pub fn execute(args: Vec<String>) -> AppResult<i32> {
+    if args.first().is_some_and(|arg| arg == "--mcp") {
+        let maintenance = args == ["--mcp", "--allow-maintenance"];
+        if args != ["--mcp"] && !maintenance {
+            return Err("MCP accepts only --mcp [--allow-maintenance]".into());
+        }
+        return super::mcp::serve(maintenance);
+    }
+
     if args == ["--version"] || args == ["-V"] {
         println!("CPU 内存清理 {} ({})", crate::VERSION, crate::BUILD_ID);
         return Ok(0);
     }
     if args.iter().any(|arg| arg == "--help" || arg == "-h") {
         println!(
-            "CPU 内存清理 Rust {}\n--web [--port 14800] [--open] [--output-dir DIR]\n--version\n--tool-info\n--tool memory_status|memory_targets|memory_cleanup|memory_process_cleanup|memory_batch_cleanup|memory_result\n维护需要--confirm，默认只返回JSON不保存；--no-record明确禁止记录，--output-dir DIR显式保存，两者互斥。单目标需要--pid及--created-at，批次需要--request-file，回看需要已保存的--run-dir。",
+            "CPU 内存清理 Rust {}\n--web [--port 14800] [--open] [--output-dir DIR]\n--mcp [--allow-maintenance]\n--version\n--tool-info\n--tool memory_status|memory_targets|memory_cleanup|memory_process_cleanup|memory_batch_cleanup|memory_result\n维护需要--confirm，默认只返回JSON不保存；--no-record明确禁止记录，--output-dir DIR显式保存，两者互斥。单目标需要--pid及--created-at，批次需要--request-file，回看需要已保存的--run-dir。",
             crate::VERSION
         );
         return Ok(0);
@@ -196,7 +204,7 @@ pub fn execute(args: Vec<String>) -> AppResult<i32> {
     println!("{value}");
     Ok(exit)
 }
-fn run_tool(options: &HashMap<String, String>, app: &Application) -> AppResult<Report> {
+pub(super) fn run_tool(options: &HashMap<String, String>, app: &Application) -> AppResult<Report> {
     let output = options.get("--output-dir").map(PathBuf::from);
     let tool = options.get("--tool").ok_or("需要--tool或--web")?;
     let confirmed = options.contains_key("--confirm");
